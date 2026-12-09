@@ -1,0 +1,23 @@
+== 1/2 Test generation (no LLM configured -> template fallback)
+5 requirements -> 15 pending test cases; sources: ['template']
+
+== 3 Matching + coverage gaps (local TF-IDF embeddings)
+coverage: 80.0 % | uncovered: ['FR3']
+
+== 4/5 PII detect + mask + leak scan
+detected: [('customers', 'email', 'email', 0.99), ('customers', 'full_name', 'name', 0.8), ('customers', 'phone', 'phone', 0.99)]
+leak scan BEFORE masking: 10 leaks
+masked cells: {"customers": {"full_name": 3, "email": 3, "phone": 2}} | embedded: 2
+FK checks: [('orders', ['customer_id'], True), ('orders', ['product_id'], True)]
+leak scan AFTER masking: 0 leaks | passed: True
+ (`id`, `full_name`, `email`, `phone`, `city`) VALUES
+(1, 'Person_adeac50498', 'user_45d999cab35d@example.com', 'MASKED-5364556c', 'Dhaka'),
+(2, 'Person_f6a5bc12b7', 'user_ebf4ad0a4473@example.com', 'MASKED-b8c82b62', 'Chattogram'),
+(3, 'Person_4c689b94df', 'user_7bb3250b7cac@example.com', NULL, 'Khulna');
+
+== 8 SSRF
+BLOCKED http://127.0.0.1/ -> Target resolves to a blocked address (non-public address)
+BLOCKED http://169.254.169.254/latest/meta-data/ -> Target resolves to a blocked address (non-public address)
+BLOCKED http://2130706433/ -> Target resolves to a blocked address (non-public address)
+BLOCKED file:///etc/passwd -> Only http and https URLs are allowed
+ALLOWED http://8.8.8.8/

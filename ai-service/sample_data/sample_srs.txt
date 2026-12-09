@@ -1,0 +1,7 @@
+Software Requirements Specification - Demo Shop
+
+FR1: The system shall allow users to register with an email address and a password of at least 8 characters.
+FR2: The system shall lock an account for 15 minutes after 5 consecutive failed login attempts.
+FR3: The system shall let a customer add up to 20 items to a shopping cart.
+FR4: The system shall send an order confirmation email within 1 minute of payment.
+NFR1: Normal pages shall load within 2 seconds for 50 concurrent users.

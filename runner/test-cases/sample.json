@@ -1,0 +1,26 @@
+{
+  "suite_name": "WolfGladius Sample Test Suite",
+  "test_cases": [
+    {
+      "id": "TC-001",
+      "name": "Verify page title",
+      "type": "title",
+      "expected": "WolfGladius Test Page"
+    },
+    {
+      "id": "TC-002",
+      "name": "Verify page heading",
+      "type": "text",
+      "selector": "h1",
+      "expected": "WolfGladius Runner"
+    },
+    {
+      "id": "TC-003",
+      "name": "Verify button interaction",
+      "type": "click",
+      "selector": "#runBtn",
+      "verify_selector": "#result",
+      "expected": "Test Executed"
+    }
+  ]
+}

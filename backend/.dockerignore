@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+/vendor
+/node_modules
+/storage/logs/*
+.git
+.gitignore
+.phpunit.cache

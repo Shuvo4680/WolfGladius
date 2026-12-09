@@ -1,0 +1,15 @@
+[Unit]
+Description=WolfGladius Aquila Eye AI Service (Port 8002)
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/wolfgladius/ai-service
+EnvironmentFile=/var/www/wolfgladius/.env
+ExecStart=/var/www/wolfgladius/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8002
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

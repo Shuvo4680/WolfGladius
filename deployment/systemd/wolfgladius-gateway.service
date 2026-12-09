@@ -1,0 +1,15 @@
+[Unit]
+Description=WolfGladius FastAPI Security Gateway (Port 8000)
+After=network.target wolfgladius-arena.service wolfgladius-ai.service
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/wolfgladius
+EnvironmentFile=/var/www/wolfgladius/.env
+ExecStart=/var/www/wolfgladius/.venv/bin/uvicorn gateway.app:app --host 127.0.0.1 --port 8000 --workers 2
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,103 @@
+test_bad_sql_is_422_and_missing_secret_500 (tests.test_api.ApiTests.test_bad_sql_is_422_and_missing_secret_500) ... skipped 'fastapi/httpx not installed'
+test_fails_closed_without_configured_token (tests.test_api.ApiTests.test_fails_closed_without_configured_token) ... skipped 'fastapi/httpx not installed'
+test_generate_tests_from_srs_and_validation (tests.test_api.ApiTests.test_generate_tests_from_srs_and_validation) ... skipped 'fastapi/httpx not installed'
+test_generate_tests_template_fallback (tests.test_api.ApiTests.test_generate_tests_template_fallback) ... skipped 'fastapi/httpx not installed'
+test_health_open_but_api_needs_token (tests.test_api.ApiTests.test_health_open_but_api_needs_token) ... skipped 'fastapi/httpx not installed'
+test_mask_endpoint_end_to_end (tests.test_api.ApiTests.test_mask_endpoint_end_to_end) ... skipped 'fastapi/httpx not installed'
+test_match_endpoint (tests.test_api.ApiTests.test_match_endpoint) ... skipped 'fastapi/httpx not installed'
+test_readiness_endpoint (tests.test_api.ApiTests.test_readiness_endpoint) ... skipped 'fastapi/httpx not installed'
+test_validate_url_endpoint (tests.test_api.ApiTests.test_validate_url_endpoint) ... skipped 'fastapi/httpx not installed'
+test_half_open_allows_single_trial (tests.test_circuit_breaker.BreakerTests.test_half_open_allows_single_trial) ... ok
+test_half_open_failure_reopens (tests.test_circuit_breaker.BreakerTests.test_half_open_failure_reopens) ... ok
+test_half_open_then_close (tests.test_circuit_breaker.BreakerTests.test_half_open_then_close) ... ok
+test_ignored_exception_not_counted (tests.test_circuit_breaker.BreakerTests.test_ignored_exception_not_counted) ... ok
+test_opens_after_threshold (tests.test_circuit_breaker.BreakerTests.test_opens_after_threshold) ... ok
+test_success_resets_failures (tests.test_circuit_breaker.BreakerTests.test_success_resets_failures) ... ok
+test_empty_repo_errors (tests.test_git_risk.GitRiskTests.test_empty_repo_errors) ... ok
+test_gitpython_backend_error_when_missing (tests.test_git_risk.GitRiskTests.test_gitpython_backend_error_when_missing) ... ok
+test_invalid_params (tests.test_git_risk.GitRiskTests.test_invalid_params) ... ok
+test_module_depth (tests.test_git_risk.GitRiskTests.test_module_depth) ... ok
+test_no_author_identity_leaked (tests.test_git_risk.GitRiskTests.test_no_author_identity_leaked) ... ok
+test_path_traversal_and_non_repo_rejected (tests.test_git_risk.GitRiskTests.test_path_traversal_and_non_repo_rejected) ... ok
+test_ranking_and_levels (tests.test_git_risk.GitRiskTests.test_ranking_and_levels) ... ok
+test_relative_path_under_base_ok (tests.test_git_risk.GitRiskTests.test_relative_path_under_base_ok) ... ok
+test_requires_base_configured (tests.test_git_risk.GitRiskTests.test_requires_base_configured) ... ok
+test_test_ordering_by_module_risk (tests.test_git_risk.GitRiskTests.test_test_ordering_by_module_risk) ... ok
+test_full_flow_with_llm_outage_fallback (tests.test_integration_pipeline.PipelineTests.test_full_flow_with_llm_outage_fallback) ... ok
+test_missing_key_and_bad_shape (tests.test_matching.HttpEmbedderTests.test_missing_key_and_bad_shape) ... ok
+test_redacts_before_sending_and_orders_by_index (tests.test_matching.HttpEmbedderTests.test_redacts_before_sending_and_orders_by_index) ... ok
+test_high_threshold_removes_links (tests.test_matching.MatchingTests.test_high_threshold_removes_links) ... ok
+test_links_gaps_and_coverage (tests.test_matching.MatchingTests.test_links_gaps_and_coverage) ... ok
+test_no_tests_means_all_gaps (tests.test_matching.MatchingTests.test_no_tests_means_all_gaps) ... ok
+test_stop_word_only_text_does_not_crash (tests.test_matching.MatchingTests.test_stop_word_only_text_does_not_crash) ... ok
+test_validation (tests.test_matching.MatchingTests.test_validation) ... ok
+test_assert_no_pii_blocks (tests.test_privacy_guard.PrivacyGuardTests.test_assert_no_pii_blocks) ... ok
+test_dates_and_short_ids_are_not_phones (tests.test_privacy_guard.PrivacyGuardTests.test_dates_and_short_ids_are_not_phones) ... ok
+test_extra_terms_redacted_case_insensitive (tests.test_privacy_guard.PrivacyGuardTests.test_extra_terms_redacted_case_insensitive) ... ok
+test_redacts_email_and_bd_phone (tests.test_privacy_guard.PrivacyGuardTests.test_redacts_email_and_bd_phone) ... ok
+test_sanitize_returns_clean_text (tests.test_privacy_guard.PrivacyGuardTests.test_sanitize_returns_clean_text) ... ok
+test_detects_name_email_phone_only (tests.test_privacy_pipeline.DetectionTests.test_detects_name_email_phone_only) ... ok
+test_generic_name_in_person_table_only (tests.test_privacy_pipeline.DetectionTests.test_generic_name_in_person_table_only) ... ok
+test_product_name_not_flagged_and_confidence_present (tests.test_privacy_pipeline.DetectionTests.test_product_name_not_flagged_and_confidence_present) ... ok
+test_value_based_detection_without_column_hint (tests.test_privacy_pipeline.DetectionTests.test_value_based_detection_without_column_hint) ... ok
+test_clean_dump_passes (tests.test_privacy_pipeline.LeakScanTests.test_clean_dump_passes) ... ok
+test_known_original_value_in_freetext_detected (tests.test_privacy_pipeline.LeakScanTests.test_known_original_value_in_freetext_detected) ... ok
+test_partial_masking_leak_in_free_text_detected (tests.test_privacy_pipeline.LeakScanTests.test_partial_masking_leak_in_free_text_detected) ... ok
+test_report_never_contains_raw_values (tests.test_privacy_pipeline.LeakScanTests.test_report_never_contains_raw_values) ... ok
+test_unmasked_dump_fails_scan (tests.test_privacy_pipeline.LeakScanTests.test_unmasked_dump_fails_scan) ... ok
+test_100_percent_masked_and_postscan_zero (tests.test_privacy_pipeline.MaskingTests.test_100_percent_masked_and_postscan_zero) ... ok
+test_deterministic_and_secret_dependent (tests.test_privacy_pipeline.MaskingTests.test_deterministic_and_secret_dependent) ... ok
+test_fk_column_propagation_when_only_parent_detected (tests.test_privacy_pipeline.MaskingTests.test_fk_column_propagation_when_only_parent_detected) ... ok
+test_fk_on_pii_column_stays_consistent (tests.test_privacy_pipeline.MaskingTests.test_fk_on_pii_column_stays_consistent) ... ok
+test_foreign_keys_preserved (tests.test_privacy_pipeline.MaskingTests.test_foreign_keys_preserved) ... ok
+test_idempotent_on_masked_output (tests.test_privacy_pipeline.MaskingTests.test_idempotent_on_masked_output) ... ok
+test_integrity_failure_rolls_back (tests.test_privacy_pipeline.MaskingTests.test_integrity_failure_rolls_back) ... ok
+test_missing_or_short_secret_refused (tests.test_privacy_pipeline.MaskingTests.test_missing_or_short_secret_refused) ... ok
+test_non_pii_untouched_and_nulls_preserved (tests.test_privacy_pipeline.MaskingTests.test_non_pii_untouched_and_nulls_preserved) ... ok
+test_numeric_phone_column (tests.test_privacy_pipeline.MaskingTests.test_numeric_phone_column) ... ok
+test_original_dump_object_not_mutated (tests.test_privacy_pipeline.MaskingTests.test_original_dump_object_not_mutated) ... ok
+test_unexpected_exception_becomes_masking_error (tests.test_privacy_pipeline.MaskingTests.test_unexpected_exception_becomes_masking_error) ... ok
+test_errors (tests.test_privacy_pipeline.ParserTests.test_errors) ... ok
+test_fk_and_pk_parsed (tests.test_privacy_pipeline.ParserTests.test_fk_and_pk_parsed) ... ok
+test_roundtrip (tests.test_privacy_pipeline.ParserTests.test_roundtrip) ... ok
+test_semicolons_quotes_and_comments (tests.test_privacy_pipeline.ParserTests.test_semicolons_quotes_and_comments) ... ok
+test_high_risk_modules_and_pending_warn (tests.test_readiness.ReadinessTests.test_high_risk_modules_and_pending_warn) ... ok
+test_insufficient_data_and_validation (tests.test_readiness.ReadinessTests.test_insufficient_data_and_validation) ... ok
+test_llm_polish_used_and_falls_back (tests.test_readiness.ReadinessTests.test_llm_polish_used_and_falls_back) ... ok
+test_missing_components_shown_not_hidden (tests.test_readiness.ReadinessTests.test_missing_components_shown_not_hidden) ... ok
+test_not_ready_on_critical (tests.test_readiness.ReadinessTests.test_not_ready_on_critical) ... ok
+test_ready_for_review_when_all_good (tests.test_readiness.ReadinessTests.test_ready_for_review_when_all_good) ... ok
+test_first_hop_validated (tests.test_ssrf.RedirectTests.test_first_hop_validated) ... ok
+test_redirect_loop_limited (tests.test_ssrf.RedirectTests.test_redirect_loop_limited) ... ok
+test_redirect_to_host_resolving_internal_blocked (tests.test_ssrf.RedirectTests.test_redirect_to_host_resolving_internal_blocked) ... ok
+test_redirect_to_internal_is_blocked_before_request (tests.test_ssrf.RedirectTests.test_redirect_to_internal_is_blocked_before_request) ... ok
+test_safe_redirect_chain_followed (tests.test_ssrf.RedirectTests.test_safe_redirect_chain_followed) ... ok
+test_allows_public (tests.test_ssrf.ValidateTests.test_allows_public) ... ok
+test_blocks_hostname_resolving_to_private (tests.test_ssrf.ValidateTests.test_blocks_hostname_resolving_to_private) ... ok
+test_blocks_internal_hostnames (tests.test_ssrf.ValidateTests.test_blocks_internal_hostnames) ... ok
+test_blocks_localhost_and_loopback (tests.test_ssrf.ValidateTests.test_blocks_localhost_and_loopback) ... ok
+test_blocks_obfuscated_ip_forms (tests.test_ssrf.ValidateTests.test_blocks_obfuscated_ip_forms) ... ok
+test_blocks_private_and_internal_ranges (tests.test_ssrf.ValidateTests.test_blocks_private_and_internal_ranges) ... ok
+test_blocks_unsafe_schemes_and_shapes (tests.test_ssrf.ValidateTests.test_blocks_unsafe_schemes_and_shapes) ... ok
+test_non_string (tests.test_ssrf.ValidateTests.test_non_string) ... ok
+test_audit_log_written_redacted (tests.test_test_generation.GenerationTests.test_audit_log_written_redacted) ... ok
+test_breaker_opens_and_stops_calling_llm (tests.test_test_generation.GenerationTests.test_breaker_opens_and_stops_calling_llm) ... ok
+test_every_requirement_gets_at_least_one_case (tests.test_test_generation.GenerationTests.test_every_requirement_gets_at_least_one_case) ... ok
+test_invalid_output_retries_then_falls_back_to_template (tests.test_test_generation.GenerationTests.test_invalid_output_retries_then_falls_back_to_template) ... ok
+test_llm_disabled_flag (tests.test_test_generation.GenerationTests.test_llm_disabled_flag) ... ok
+test_llm_success_all_pending (tests.test_test_generation.GenerationTests.test_llm_success_all_pending) ... ok
+test_missing_api_key_uses_template_without_calling (tests.test_test_generation.GenerationTests.test_missing_api_key_uses_template_without_calling) ... ok
+test_missing_types_topped_up_from_template (tests.test_test_generation.GenerationTests.test_missing_types_topped_up_from_template) ... ok
+test_raw_pii_never_reaches_llm_payload (tests.test_test_generation.GenerationTests.test_raw_pii_never_reaches_llm_payload) ... ok
+test_dedupe (tests.test_test_generation.ParsingTests.test_dedupe) ... ok
+test_extract_empty_raises (tests.test_test_generation.ParsingTests.test_extract_empty_raises) ... ok
+test_extract_from_srs (tests.test_test_generation.ParsingTests.test_extract_from_srs) ... ok
+test_parse_fenced_and_wrapped_json (tests.test_test_generation.ParsingTests.test_parse_fenced_and_wrapped_json) ... ok
+test_template_boundary_uses_number (tests.test_test_generation.ParsingTests.test_template_boundary_uses_number) ... ok
+test_validate_case_rejects_empty_and_bad_type (tests.test_test_generation.ParsingTests.test_validate_case_rejects_empty_and_bad_type) ... ok
+test_validate_requirements_errors (tests.test_test_generation.ParsingTests.test_validate_requirements_errors) ... ok
+
+----------------------------------------------------------------------
+Ran 98 tests in 0.195s
+
+OK (skipped=9)

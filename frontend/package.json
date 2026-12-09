@@ -1,0 +1,16 @@
+{
+  "name": "wolfgladius-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "WolfGladius QA platform - UI/UX frontend (no build step)",
+  "scripts": {
+    "start": "node serve.mjs",
+    "test": "node --test tests/unit/*.test.mjs",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "test:realmode": "node tests/e2e/realmode.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.1.0"
+  }
+}

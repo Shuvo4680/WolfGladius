@@ -1,0 +1,17 @@
+/node_modules/
+/backend/vendor/
+/backend/.env
+/backend/.phpunit.cache
+/backend/bootstrap/cache/*.php
+!/backend/bootstrap/cache/.gitignore
+/backend/storage/logs/*
+!/backend/storage/logs/.gitignore
+/backend/storage/framework/cache/data/*
+!/backend/storage/framework/cache/data/.gitignore
+/backend/storage/framework/sessions/*
+!/backend/storage/framework/sessions/.gitignore
+/backend/storage/framework/views/*
+!/backend/storage/framework/views/.gitignore
+/backend/storage/app/private/keys/*.pem
+/backend/storage/app/reports/*
+.DS_Store

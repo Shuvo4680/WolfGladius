@@ -1,0 +1,149 @@
+name: WolfGladius CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python-tests:
+    name: Python - Gateway, Arena, and AI Service
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r gateway/requirements.txt
+          pip install -r arena/requirements.txt
+          pip install -r ai-service/requirements.txt
+          pip install -r ai-service/requirements-dev.txt
+
+      - name: Compile Python modules
+        run: python -m compileall -q arena gateway ai-service
+
+      - name: Run Arena and Gateway tests
+        run: python -m pytest arena/tests gateway/tests -v
+
+      - name: Run AI service tests
+        working-directory: ai-service
+        run: python -m pytest tests -v
+
+  vercel-static-build:
+    name: Vercel - Production Static Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build Vercel frontend
+        run: node deployment/scripts/build-vercel.mjs
+        env:
+          WOLF_API_BASE_URL: https://api.example.com/api
+      - name: Verify generated production config
+        run: |
+          test -f dist/vercel/index.html
+          grep -q 'USE_MOCK: false' dist/vercel/config.js
+          grep -q 'https://api.example.com/api' dist/vercel/config.js
+          if grep -R -E 'GATEWAY_API_KEY|AI_SERVICE_TOKEN|DB_PASSWORD|LLM_API_KEY' dist/vercel; then exit 1; fi
+
+  frontend-tests:
+    name: Frontend - Unit Tests
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Run frontend unit tests
+        run: npm test
+
+  laravel-backend:
+    name: Laravel Backend - Lint & Feature Tests
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_sqlite, pdo_mysql, openssl, mbstring
+
+      - name: PHP syntax lint
+        run: find app bootstrap config database routes tests -name "*.php" -exec php -l {} +
+
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Prepare testing environment and run PHPUnit
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+          php artisan test
+
+  playwright-tests:
+    name: Playwright - Chromium
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: runner
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: runner/package-lock.json
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright tests
+        run: npm test
+
+      - name: Upload Playwright reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-test-reports
+          path: |
+            runner/playwright-report/
+            runner/test-results/
+          if-no-files-found: ignore

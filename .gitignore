@@ -1,0 +1,52 @@
+
+# Secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Python environments and cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Dependencies
+node_modules/
+vendor/
+
+# Backups
+backups/
+.wgbackup/
+*.bak
+*.backup
+
+# Logs
+*.log
+logs/
+storage/logs/
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Build files
+dist/
+build/
+.cache/
+
+# Local database files
+*.sqlite
+*.sqlite3
+
+# Keep safe deployment templates
+!.env.production.example
+!.env.vercel.example
+!**/.env.production.example
+!**/.env.vercel.example
+!**/.env.mysql-test.example

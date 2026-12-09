@@ -1,0 +1,147 @@
+{
+    "root_group": {
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "HTTP status is 200": {
+                "name": "HTTP status is 200",
+                "path": "::HTTP status is 200",
+                "id": "b99cf5b69b226f5caf2d6bf2ec0a940e",
+                "passes": 5,
+                "fails": 0
+            },
+            "exactly 3 Playwright tests returned": {
+                "name": "exactly 3 Playwright tests returned",
+                "path": "::exactly 3 Playwright tests returned",
+                "id": "4dcbed892efe17f64c3e230f3bf4168a",
+                "passes": 5,
+                "fails": 0
+            },
+            "all Playwright tests passed": {
+                "name": "all Playwright tests passed",
+                "path": "::all Playwright tests passed",
+                "id": "053da58de13e4e1860c226512aa6a119",
+                "passes": 5,
+                "fails": 0
+            }
+        },
+        "name": ""
+    },
+    "metrics": {
+        "http_req_waiting": {
+            "max": 1230.4425,
+            "p(90)": 1228.32678,
+            "p(95)": 1229.38464,
+            "avg": 1191.41534,
+            "min": 1145.344,
+            "med": 1179.8487
+        },
+        "http_reqs": {
+            "count": 5,
+            "rate": 4.051221702621529
+        },
+        "http_req_tls_handshaking": {
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0
+        },
+        "http_req_sending": {
+            "avg": 0.2826,
+            "min": 0,
+            "med": 0,
+            "max": 0.7065,
+            "p(90)": 0.7065,
+            "p(95)": 0.7065
+        },
+        "data_received": {
+            "count": 2555,
+            "rate": 2070.1742900396016
+        },
+        "checks": {
+            "passes": 15,
+            "fails": 0,
+            "value": 1
+        },
+        "http_req_blocked": {
+            "p(90)": 1.8635,
+            "p(95)": 1.8635,
+            "avg": 1.5809000000000002,
+            "min": 1.157,
+            "med": 1.8635,
+            "max": 1.8635
+        },
+        "http_req_duration{expected_response:true}": {
+            "min": 1145.344,
+            "med": 1179.8487,
+            "max": 1231.149,
+            "p(90)": 1229.01984,
+            "p(95)": 1230.08442,
+            "avg": 1191.83252
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 5,
+            "thresholds": {
+                "rate<0.05": false
+            },
+            "value": 0
+        },
+        "iteration_duration": {
+            "min": 1147.7402,
+            "med": 1182.2219,
+            "max": 1232.306,
+            "p(90)": 1230.66316,
+            "p(95)": 1231.48458,
+            "avg": 1193.72376
+        },
+        "http_req_connecting": {
+            "min": 1.157,
+            "med": 1.2247,
+            "max": 1.8635,
+            "p(90)": 1.8635,
+            "p(95)": 1.8635,
+            "avg": 1.4531399999999999
+        },
+        "data_sent": {
+            "count": 855,
+            "rate": 692.7589111482815
+        },
+        "http_req_receiving": {
+            "p(90)": 0.4037400000000001,
+            "p(95)": 0.5383199999999999,
+            "avg": 0.13458,
+            "min": 0,
+            "med": 0,
+            "max": 0.6729
+        },
+        "iterations": {
+            "count": 5,
+            "rate": 4.051221702621529
+        },
+        "vus_max": {
+            "value": 5,
+            "min": 5,
+            "max": 5
+        },
+        "vus": {
+            "value": 5,
+            "min": 5,
+            "max": 5
+        },
+        "http_req_duration": {
+            "min": 1145.344,
+            "med": 1179.8487,
+            "max": 1231.149,
+            "p(90)": 1229.01984,
+            "p(95)": 1230.08442,
+            "avg": 1191.83252,
+            "thresholds": {
+                "p(95)<30000": false
+            }
+        }
+    }
+}
